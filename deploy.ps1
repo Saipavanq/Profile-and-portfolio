@@ -2,7 +2,7 @@
   Deploy the static portfolio to S3 + CloudFront.
 
   First deploy (creates bucket, OAC and distribution):
-    .\deploy.ps1 -BucketName my-portfolio-bucket-2026 -Region ap-south-1 -AccountId 123456789012
+    .\deploy.ps1 -BucketName my-portfolio-bucket-2026 -Region ap-south-1
 
   Later deploys (reuse an existing distribution):
     .\deploy.ps1 -BucketName my-portfolio-bucket-2026 -DistributionId EXXXXXXXXXXXXX
