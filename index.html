@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f6" />
+  <meta name="description" content="Sai Pavan Mallampati — CS undergraduate, full-stack developer and AI/ML explorer. Skills, resume, GitHub projects and contact details." />
+  <script>document.documentElement.classList.add("js");</script>
+  <title>Sai Pavan · Portfolio // 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f7f8f6'/><text x='50' y='68' font-family='monospace' font-size='44' font-weight='bold' text-anchor='middle' fill='%234a6d77'>SP</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Boot sequence -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-mark">SP<span class="cursor">_</span></div>
+      <div class="loader-track"><span id="loaderBar"></span></div>
+      <div class="loader-text" id="loaderText">INITIALIZING PORTFOLIO...</div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#home" aria-label="SP// PORTFOLIO.26 — back to top">
+      <span class="brand-mark">SP<span>//</span></span>
+      <span class="brand-text">PORTFOLIO<span class="brand-year">.26</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#about" class="nav-link"><span>01</span> About</a>
+      <a href="#work" class="nav-link"><span>02</span> Work</a>
+      <a href="#journey" class="nav-link"><span>03</span> Journey</a>
+      <a href="#resume" class="nav-link"><span>04</span> Résumé</a>
+      <a href="#contact" class="nav-link"><span>05</span> Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="nav-status"><i></i> Available</span>
+      <a href="#contact" class="nav-cta magnetic">Let's talk <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <div class="eyebrow reveal">
+            <span class="pulse-dot"></span>
+            <span data-bind="availability"></span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            <span class="hero-line">Hi, I'm</span>
+            <span class="hero-line glitch" data-text="SAI PAVAN">SAI PAVAN</span>
+            <span class="hero-line role-line"><span class="type-caret"></span><span id="roleType"></span></span>
+          </h1>
+
+          <p class="hero-desc reveal" data-bind="tagline"></p>
+
+          <div class="hero-buttons reveal">
+            <a href="#work" class="btn btn-primary magnetic"><span>Explore my work</span><span class="btn-arrow">↗</span></a>
+            <a href="#" class="btn btn-ghost magnetic" id="heroResume"><span>Download résumé</span><span class="btn-arrow">↓</span></a>
+          </div>
+
+          <div class="hero-social reveal">
+            <a href="#" class="social-btn magnetic" id="heroGithub" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.41-2.68 5.38-5.24 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="#" class="social-btn magnetic" id="heroLinkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.7 2 2 2.69 2 3.54v16.92c0 .85.7 1.54 1.55 1.54h16.9c.85 0 1.55-.69 1.55-1.54V3.54c0-.85-.7-1.54-1.55-1.54ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85h-2.94v-4.64c0-1.11-.02-2.53-1.54-2.53-1.55 0-1.79 1.2-1.79 2.45v4.72H9.54V9.2h2.82v1.3h.04c.39-.74 1.35-1.53 2.78-1.53 2.97 0 3.52 1.96 3.52 4.5v5.28Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="#" class="social-btn magnetic" id="heroMail" aria-label="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 7.1L3.4 6.5h17.2L12 12.1Z"/></svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" id="heroVisual">
+          <div class="orbit-system" id="orbitSystem">
+            <div class="orbit orbit-1"><span class="orbit-node"></span></div>
+            <div class="orbit orbit-2"><span class="orbit-node"></span></div>
+            <div class="orbit orbit-3"><span class="orbit-node"></span></div>
+            <div class="core-glow"></div>
+            <div class="avatar-core">
+              <img id="avatarImg" src="https://avatars.githubusercontent.com/u/156502419?v=4" alt="Sai Pavan's GitHub avatar" />
+              <span class="avatar-fallback" id="avatarFallback">SP</span>
+              <div class="core-scan"></div>
+            </div>
+            <div class="float-chip chip-a"><span class="chip-dot cyan"></span> TypeScript</div>
+            <div class="float-chip chip-b"><span class="chip-dot violet"></span> Python</div>
+            <div class="float-chip chip-c"><span class="chip-dot pink"></span> Next.js</div>
+            <div class="float-chip chip-d"><span class="chip-dot green"></span> AI / ML</div>
+          </div>
+          <div class="hud-card hud-top">
+            <span class="hud-label">STATUS</span>
+            <strong>BUILDING<span class="blink">_</span></strong>
+            <span class="hud-sub">24+ repos deployed</span>
+          </div>
+          <div class="hud-card hud-bottom">
+            <span class="hud-label">BASE</span>
+            <strong data-bind="locationShort"></strong>
+            <span class="hud-sub">IST · UTC+5:30</span>
+          </div>
+          <div class="crosshair crosshair-a">+</div>
+          <div class="crosshair crosshair-b">+</div>
+        </div>
+      </div>
+
+      <div class="hero-foot wrap">
+        <div class="hero-stats" id="statStrip"></div>
+        <a href="#about" class="scroll-cue" aria-label="Scroll to explore"><span class="mouse"><i></i></span><span>Scroll to explore</span></a>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-index">01 / ABOUT</span>
+          <h2 class="section-title">Code with <span class="gradient-text">curiosity.</span></h2>
+          <p class="section-sub">A snapshot of what I work with — from algorithms and APIs to interfaces that feel alive.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="skills-panel reveal">
+            <div class="panel-head">
+              <span><i class="panel-icon">◈</i> SKILL MATRIX</span>
+              <span class="panel-meta">17 MODULES ONLINE</span>
+            </div>
+            <div class="skill-groups" id="skillGroups"></div>
+          </div>
+
+          <div class="about-side reveal">
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span class="term-dots"><i></i><i></i><i></i></span>
+                <span>~/saipavan/whoami</span>
+                <span class="term-badge">LIVE</span>
+              </div>
+              <div class="terminal-body" id="terminalBody"></div>
+            </div>
+            <div class="cover-note">
+              <div class="cover-note-top"><span>CAREER OBJECTIVE</span><span class="cover-arrow">↗</span></div>
+              <p>Seeking a Software Engineering Summer Analyst role — eager to contribute to production-grade platforms while learning from experienced engineers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+    </section>
+
+    <!-- ================= WORK ================= -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-index">02 / SELECTED WORK</span>
+          <h2 class="section-title">Things I've <span class="gradient-text">shipped.</span></h2>
+          <p class="section-sub">A live feed of public repositories from <a href="https://github.com/Saipavanq" target="_blank" rel="noopener">@Saipavanq</a>. Hover a card to look closer.</p>
+        </div>
+
+        <div class="work-toolbar reveal">
+          <div class="filters" id="filters" role="group" aria-label="Filter projects">
+            <button class="filter active" data-filter="All">All <span id="countAll">00</span></button>
+            <button class="filter" data-filter="Web">Web</button>
+            <button class="filter" data-filter="AI / ML">AI / ML</button>
+            <button class="filter" data-filter="Hackathon">Hackathon</button>
+            <button class="filter" data-filter="Systems">Systems</button>
+          </div>
+          <div class="feed-status" id="feedStatus"><span class="status-dot"></span> SYNCING GITHUB</div>
+        </div>
+
+        <div class="project-grid" id="projectGrid"></div>
+
+        <div class="work-footer reveal">
+          <a class="btn btn-ghost magnetic" href="https://github.com/Saipavanq?tab=repositories" target="_blank" rel="noopener">View all repositories <span class="btn-arrow">↗</span></a>
+          <p id="projectSummary"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JOURNEY ================= -->
+    <section class="section" id="journey">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-index">03 / JOURNEY</span>
+          <h2 class="section-title">The road <span class="gradient-text">so far.</span></h2>
+          <p class="section-sub">Education, hackathons and the small wins that keep the momentum going.</p>
+        </div>
+
+        <div class="journey-grid">
+          <div class="timeline" id="timeline"></div>
+
+          <div class="journey-side">
+            <div class="mini-panel reveal">
+              <div class="panel-head"><span><i class="panel-icon">◆</i> HACKATHON FINALS</span><span class="panel-meta">04</span></div>
+              <div class="hackathon-list" id="hackathonList"></div>
+            </div>
+            <div class="mini-panel reveal">
+              <div class="panel-head"><span><i class="panel-icon">✦</i> CERTIFICATIONS</span><span class="panel-meta">02</span></div>
+              <div class="cert-list" id="certList"></div>
+            </div>
+            <div class="leetcode-card reveal">
+              <div class="lc-top"><span>LEETCODE</span><span class="lc-rating">1415 <small>RATING</small></span></div>
+              <div class="lc-bar"><span style="width:78%"></span></div>
+              <p>122+ problems solved · <span>mallampatisaipavan</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESUME ================= -->
+    <section class="section" id="resume">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-index">04 / RÉSUMÉ</span>
+          <h2 class="section-title">The full <span class="gradient-text">story.</span></h2>
+          <p class="section-sub">One page, all the details. Open it in a new tab or save a copy.</p>
+        </div>
+
+        <div class="resume-grid">
+          <div class="resume-visual reveal" id="resumeCard">
+            <div class="resume-scan"></div>
+            <div class="resume-sheet">
+              <div class="sheet-top">
+                <span class="sheet-dot"></span><span class="sheet-dot"></span><span class="sheet-dot"></span>
+                <span class="sheet-name" data-bind="name"></span>
+              </div>
+              <div class="sheet-body">
+                <div class="sheet-line w70 strong"></div>
+                <div class="sheet-line w45 accent"></div>
+                <div class="sheet-gap"></div>
+                <div class="sheet-line w90"></div>
+                <div class="sheet-line w80"></div>
+                <div class="sheet-line w65"></div>
+                <div class="sheet-gap"></div>
+                <div class="sheet-block">
+                  <div class="sheet-line w35 strong"></div>
+                  <div class="sheet-line w95"></div>
+                  <div class="sheet-line w88"></div>
+                </div>
+                <div class="sheet-block">
+                  <div class="sheet-line w40 strong"></div>
+                  <div class="sheet-line w92"></div>
+                  <div class="sheet-line w75"></div>
+                </div>
+                <div class="sheet-block">
+                  <div class="sheet-line w30 strong"></div>
+                  <div class="sheet-line w85"></div>
+                </div>
+              </div>
+              <div class="sheet-footer"><span>PDF · 1 PAGE</span><span>2026</span></div>
+            </div>
+            <div class="resume-badge"><span>✓</span> UPDATED 2026</div>
+          </div>
+
+          <div class="resume-info reveal">
+            <div class="resume-tag">DOCUMENT / 01</div>
+            <h3>Curriculum Vitae</h3>
+            <p>A concise snapshot of my education, technical toolkit, projects, hackathons and certifications — the same document I use for internship applications.</p>
+            <ul class="resume-list" id="resumeHighlights"></ul>
+            <div class="resume-buttons">
+              <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn btn-primary magnetic" id="viewResume"><span>View PDF</span><span class="btn-arrow">↗</span></a>
+              <a href="assets/resume.pdf" download="Sai_Pavan_Resume.pdf" class="btn btn-ghost magnetic" id="downloadResume"><span>Download</span><span class="btn-arrow">↓</span></a>
+            </div>
+            <p class="resume-hint">Source file kept as <code>assets/resume-source.docx</code> — replace it and re-export to update.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact-section" id="contact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-index">05 / CONTACT</span>
+          <h2 class="section-title">Let's build <span class="gradient-text">something.</span></h2>
+          <p class="section-sub">Have an opportunity, a project idea, or just want to say hi? My inbox is open.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <a class="contact-card magnetic" id="contactEmailCard" href="#">
+              <span class="contact-icon">✉</span>
+              <span class="contact-text"><small>EMAIL</small><strong data-bind="email"></strong></span>
+              <span class="contact-arrow">↗</span>
+            </a>
+            <a class="contact-card magnetic" id="contactPhoneCard" href="#">
+              <span class="contact-icon">⌁</span>
+              <span class="contact-text"><small>PHONE</small><strong data-bind="phone"></strong></span>
+              <span class="contact-arrow">↗</span>
+            </a>
+            <div class="contact-card static">
+              <span class="contact-icon">⌖</span>
+              <span class="contact-text"><small>LOCATION</small><strong data-bind="location"></strong></span>
+              <span class="contact-arrow">◆</span>
+            </div>
+            <div class="contact-socials">
+              <a href="#" id="contactGithub" target="_blank" rel="noopener" class="social-pill">GitHub <span>↗</span></a>
+              <a href="#" id="contactLinkedin" target="_blank" rel="noopener" class="social-pill">LinkedIn <span>↗</span></a>
+              <a href="#" id="contactLeetcode" target="_blank" rel="noopener" class="social-pill">LeetCode <span>↗</span></a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm">
+            <div class="form-head"><span>SEND A TRANSMISSION</span><span class="form-live"><i></i> ONLINE</span></div>
+            <div class="form-row">
+              <label><span>Your name</span><input type="text" name="name" placeholder="Ada Lovelace" required /></label>
+              <label><span>Your email</span><input type="email" name="email" placeholder="ada@example.com" required /></label>
+            </div>
+            <label><span>Subject</span><input type="text" name="subject" placeholder="Let's collaborate" /></label>
+            <label><span>Message</span><textarea name="message" rows="5" placeholder="Tell me what you have in mind..." required></textarea></label>
+            <button type="submit" class="btn btn-primary form-submit magnetic"><span>Open email draft</span><span class="btn-arrow">↗</span></button>
+            <p class="form-note">This opens your email app with the message pre-filled — no data is stored on this site.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><span class="brand-mark">SP<span>//</span></span><p>Designed & built with curiosity.</p></div>
+      <div class="footer-links">
+        <a href="https://github.com/Saipavanq" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/mallampati-saipavan-40b039331/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+      <p class="footer-copy">© <span id="year"></span> Sai Pavan Mallampati</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
